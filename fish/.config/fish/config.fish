@@ -89,8 +89,12 @@ if status --is-interactive
         atuin init fish --disable-ai | source
     end
 
-    # Use vi key bindings instead of those disgusting emacs bindings
-    fish_vi_key_bindings
+    # Use vi key bindings instead of those disgusting emacs bindings.
+    # Only with a terminal: they print cursor escapes, which break tools that
+    # parse `fish -ilc` output (OpenResearch remote probe).
+    if isatty stdout
+        fish_vi_key_bindings
+    end
 
     # Set cursors to be more vim-like
     set -gx fish_cursor_default block
