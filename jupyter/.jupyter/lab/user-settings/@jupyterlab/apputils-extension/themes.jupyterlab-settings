@@ -9,8 +9,8 @@
         "code-font-size": "0.8rem",
         "content-font-family": "'Atkinson Hyperlegible Next', sans-serif",
         "content-font-size1": "1.0rem",
-        "ui-font-family": null,
-        "ui-font-size1": null,
+        "ui-font-family": "'Atkinson Hyperlegible Next', sans-serif",
+        "ui-font-size1": "0.8rem",
         "rendermime-error-background": {
             "light": null,
             "dark": null
