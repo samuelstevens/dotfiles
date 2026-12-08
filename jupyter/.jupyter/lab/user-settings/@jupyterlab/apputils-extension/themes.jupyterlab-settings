@@ -5,10 +5,10 @@
     "preferred-dark-theme": "JupyterLab Dark",
     "theme-scrollbars": false,
     "overrides": {
-        "code-font-family": "'JetBrains Mono'",
-        "code-font-size": "12",
-        "content-font-family": null,
-        "content-font-size1": null,
+        "code-font-family": "'JetBrains Mono', monospace",
+        "code-font-size": "0.8rem",
+        "content-font-family": "'Atkinson Hyperlegible Next', sans-serif",
+        "content-font-size1": "1.0rem",
         "ui-font-family": null,
         "ui-font-size1": null,
         "rendermime-error-background": {
