@@ -1,1 +1,1 @@
-/Users/samuelstevens/Development/solvent/skills/solvent/SKILL.md
+/Users/samuelstevens/src/solvent/skills/solvent/SKILL.md
