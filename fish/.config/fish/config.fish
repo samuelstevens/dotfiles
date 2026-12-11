@@ -3,6 +3,7 @@ set -gx LC_ALL C.UTF-8
 
 set -gx EDITOR hx
 set -gx GOBIN $HOME/.local/bin
+set -gx DO_NOT_TRACK 1
 
 # Set up path
 fish_add_path /usr/local/bin
@@ -81,12 +82,6 @@ if status --is-interactive
 
     if command -q fzf
         fzf --fish | source
-    end
-
-    # Atuin replaces the fzf ctrl+r history search. Install atuin by hand only
-    # on machines that sync history with it.
-    if command -q atuin
-        atuin init fish --disable-ai | source
     end
 
     # Use vi key bindings instead of those disgusting emacs bindings.
