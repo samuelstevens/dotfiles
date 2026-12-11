@@ -1,2 +1,3 @@
 __pycache__/
 helix/.config/helix/runtime/
+pi/.pi/agent/extensions/subagent.ts

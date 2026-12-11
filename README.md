@@ -1,13 +1,14 @@
-# Getting Started
+# Dotfiles
 
-Install [stow](https://ftp.gnu.org/gnu/stow/) and extract the source code.
+Dotfiles are symlinked with GNU Stow (`stow-all.py`), and CLI tools are managed declaratively with **Nix + Home Manager** (`home-manager/.config/home-manager/`).
 
-```sh
-./configure --prefix=$HOME/.local
-make install
-```
+## Fresh Machine Setup
 
-Install dotfiles:
+### 1. Install Nix
+* **macOS:** Install [Determinate Nix](https://determinate.systems/) (or Lix). Requires `sudo` once at install time; day-to-day usage is rootless.
+* **Linux without `sudo` (e.g., `amdcluster`):** Use `nix-user-chroot` (requires unprivileged user namespaces) or `nix-portable` to bind-mount `~/.nix` at `/nix`.
+
+### 2. Clone & Stow Dotfiles
 
 ```sh
 git clone https://github.com/samuelstevens/dotfiles.git ~/.dotfiles
@@ -15,85 +16,69 @@ cd ~/.dotfiles
 uv run stow-all.py
 ```
 
-List packages or preview changes first:
+Preview or list stow packages first:
 
 ```sh
 uv run stow-all.py --list
 uv run stow-all.py --dry-run
 ```
 
-You might need to remove some old Neovim configs:
-
-## Install Required Tools
-
-[fzf](https://github.com/junegunn/fzf#using-git)
+### 3. Activate Home Manager
 
 ```sh
-git clone --depth 1 https://github.com/junegunn/fzf.git ~/.fzf
-~/.fzf/install
+nix run home-manager -- switch
 ```
 
-Then run your shell again (exit/ssh again, run `fish`, etc).
-
-## Install Useful Tools
-
-### Helix
-
-Helix is intentionally not managed by `ghrel`. Use the fork with inline
-completion support instead:
+Home Manager reads `~/.config/home-manager/flake.nix` and auto-selects the configuration matching `$USER` (or `$USER@$HOSTNAME`). On macOS, also add `~/.nix-profile/bin/fish` to `/etc/shells` and switch your login shell:
 
 ```sh
-mkdir -p ~/.local/src ~/.local/bin
-git clone git@github.com:samuelstevens/helix.git ~/.local/src/helix
-cd ~/.local/src/helix
-cargo build --release -p helix-term
-cp target/release/hx ~/.local/bin/hx
-codesign --force --sign - ~/.local/bin/hx  # macOS
-rm -rf ~/.config/helix/runtime
-cp -R runtime ~/.config/helix/runtime
+echo "$HOME/.nix-profile/bin/fish" | sudo tee -a /etc/shells
+chsh -s "$HOME/.nix-profile/bin/fish"
 ```
 
-To update:
+### 4. Updating Tools
 
-```sh
-cd ~/.local/src/helix
-git pull --ff-only
-cargo build --release -p helix-term
-cp target/release/hx ~/.local/bin/hx
-codesign --force --sign - ~/.local/bin/hx  # macOS
-rm -rf ~/.config/helix/runtime
-cp -R runtime ~/.config/helix/runtime
-```
+Run `update-tools` from any directory to update the Nix flake, `nvfetcher` binary sources, Home Manager, `uv` tools, and Homebrew (macOS GUI casks).
 
+---
 
-[tmux](https://github.com/tmux/tmux/wiki/Installing#installing-tmux)
+## Migrating an Existing Machine from `ghrel` / `uv-tools` to Nix
 
-Ubuntu 22.04 `apt` only provides `tmux 3.2a`, so install a newer release from source into `~/.local`:
+Use this checklist when updating an older machine (other Macs or `amdcluster`) that still has `ghrel`, `uv-tools`, or manual `~/.local/bin` builds:
 
-```sh
-mkdir -p ~/.local/src
-cd ~/.local/src
-curl -L -o tmux-3.6a.tar.gz https://github.com/tmux/tmux/releases/download/3.6a/tmux-3.6a.tar.gz
-tar -xzf tmux-3.6a.tar.gz
-cd tmux-3.6a
-./configure --prefix="$HOME/.local"
-make -j"$(nproc)"
-make install
-```
-
-[ripgrep](https://github.com/BurntSushi/ripgrep/releases/tag/13.0.0)
-
-[fd](https://github.com/sharkdp/fd/releases/tag/v8.4.0)
-
-[fish](https://fishshell.com)
-
-```sh
-wget https://github.com/fish-shell/fish-shell/releases/download/3.5.1/fish-3.5.1.tar.xz 
-tar fish-3.5.1.tar.xz
-cd fish-3.5.1
-mkdir build
-cd build
-cmake -DCMAKE_INSTALL_PREFIX=$HOME/.local ..
-make
-make install
-```
+1. **Install Nix** (Determinate Nix on macOS, or `nix-user-chroot` on Linux without `sudo`).
+2. **Pull dotfiles and restow:**
+   ```sh
+   cd ~/.dotfiles
+   git pull
+   uv run stow-all.py home-manager fish kitty tmux helix
+   ```
+   Make sure `~/.config/home-manager` is a single directory symlink (`ls -ld ~/.config/home-manager`), not individual file symlinks.
+3. **Activate Home Manager before removing old binaries:**
+   ```sh
+   nix run home-manager -- switch
+   ```
+   Open a new `fish` shell (`exec fish`) and confirm `~/.nix-profile/bin` is on `$PATH`.
+4. **Switch your login shell off `~/.local/bin/fish`:**
+   * macOS: add `$HOME/.nix-profile/bin/fish` to `/etc/shells` and run `chsh -s "$HOME/.nix-profile/bin/fish"`.
+   * Linux (`amdcluster`): update your login profile / wrapper to launch `~/.nix-profile/bin/fish` inside `nix-user-chroot`.
+5. **Remove `ghrel` and old shadowed binaries:**
+   * Because `config.fish` puts `~/.local/bin` ahead of `~/.nix-profile/bin`, any leftover binaries in `~/.local/bin` will shadow Nix until deleted.
+   * Run `ghrel prune` (if `ghrel` is still installed), then remove:
+     ```sh
+     rm -rf ~/.local/share/ghrel ~/.config/ghrel
+     rm -f ~/.local/bin/{hx,uv,uvx}
+     rm -rf ~/.dotfiles/helix/.config/helix/runtime
+     ```
+6. **Uninstall migrated `uv` tools:**
+   ```sh
+   uv tool uninstall ghrel ast-grep-cli ruff ty
+   rm -f ~/.config/uv/tools.txt ~/.config/fish/functions/uv-tools.fish
+   ```
+7. **Verify in a fresh `fish` shell:**
+   ```fish
+   for cmd in fish hx rg fd uv ruff ty codex pi bx
+       printf "%-10s %s\n" $cmd (command -v $cmd)
+   end
+   ```
+   Every command should resolve to `~/.nix-profile/bin/...`.
