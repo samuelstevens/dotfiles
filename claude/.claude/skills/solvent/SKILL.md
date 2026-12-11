@@ -1,0 +1,1 @@
+/Users/samuelstevens/Development/solvent/skills/solvent/SKILL.md
