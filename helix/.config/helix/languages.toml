@@ -59,6 +59,10 @@ preferences.importModuleSpecifierEnding = "auto"
 tsserver.pluginPaths = ["typescript-plugin-css-modules", "./node_modules"]
 tsserver.experimental.enableProjectDiagnostics = true
 
+[language-server.roc]
+command = "roc"
+args = ["experimental-lsp"]
+
 #############
 # Languages #
 #############
@@ -115,4 +119,26 @@ roots = ["deno.json", "deno.jsonc", "package.json"]
 file-types = ["js", "jsx"]
 auto-format = true
 language-servers = ["deno-lsp"]
+
+
+[[language]]
+name = "roc"
+scope = "source.roc"
+injection-regex = "roc"
+file-types = ["roc"]
+shebangs = ["roc"]
+comment-token = "#"
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["roc"]
+auto-format = true
+
+[[grammar]]
+name = "roc"
+source = { git = "https://github.com/faldor20/tree-sitter-roc.git", rev = "19cc6243c82b2f706810ea71fb8d89000b68b335" }
+
+[[language]]
+name = "gren"
+language-servers = ["copilot"]
+auto-format = true
+formatter = { command = "sh", args = ["-c", "tmp=$(mktemp /tmp/gren-format.XXXXXX.gren); trap 'rm -f \"$tmp\"' EXIT; cat > \"$tmp\"; gren-format --show=\"$tmp\""] }
 

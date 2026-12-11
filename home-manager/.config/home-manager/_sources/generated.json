@@ -1,0 +1,182 @@
+{
+    "bx-aarch64-darwin": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "bx-aarch64-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-Z4IornQtqiXoRRQOu3J++qaSbk7nXN3gaeU5mCCl0iY=",
+            "type": "url",
+            "url": "https://github.com/brave/brave-search-cli/releases/download/v1.8.0/bx-1.8.0-darwin-arm64"
+        },
+        "version": "1.8.0"
+    },
+    "bx-x86_64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "bx-x86_64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-ISMFeHYwpRlQbP59TTNkjH8rV3zFjys/anAuhS1iHqg=",
+            "type": "url",
+            "url": "https://github.com/brave/brave-search-cli/releases/download/v1.8.0/bx-1.8.0-linux-amd64"
+        },
+        "version": "1.8.0"
+    },
+    "codex-aarch64-darwin": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "codex-aarch64-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-Gik1FcJ8cghQSCnyfM29/y1nBhxNmviPhIRV6dNkjQI=",
+            "type": "url",
+            "url": "https://github.com/openai/codex/releases/download/rust-v0.177.1/codex-package-aarch64-apple-darwin.tar.gz"
+        },
+        "version": "rust-v0.177.1"
+    },
+    "codex-code-mode-host-aarch64-darwin": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "codex-code-mode-host-aarch64-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-yeP9asXTwL50VoDf6zltyO4DEpZlm0mnvGJtpG7v2ug=",
+            "type": "url",
+            "url": "https://github.com/openai/codex/releases/download/rust-v0.177.1/codex-code-mode-host-aarch64-apple-darwin.tar.gz"
+        },
+        "version": "rust-v0.177.1"
+    },
+    "codex-code-mode-host-x86_64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "codex-code-mode-host-x86_64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-u3tzLDlau4OphSRc1SK0LUwhu79qjv3yNhN9IR62sTU=",
+            "type": "url",
+            "url": "https://github.com/openai/codex/releases/download/rust-v0.177.1/codex-code-mode-host-x86_64-unknown-linux-musl.tar.gz"
+        },
+        "version": "rust-v0.177.1"
+    },
+    "codex-x86_64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "codex-x86_64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-rd3aVOSGpB44twB3HUuw2hodUcx3orV9vQ6/sI8Gq/M=",
+            "type": "url",
+            "url": "https://github.com/openai/codex/releases/download/rust-v0.177.1/codex-package-x86_64-unknown-linux-musl.tar.gz"
+        },
+        "version": "rust-v0.177.1"
+    },
+    "gren-format": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "gren-format",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-Iam3d+K+1Qq1ZBmbpNwaixWshtkcPq0zQIeEKE/j8Ik=",
+            "type": "url",
+            "url": "https://registry.npmjs.org/gren-format/-/gren-format-1.4.0.tgz"
+        },
+        "version": "1.4.0"
+    },
+    "parqeye-aarch64-darwin": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "parqeye-aarch64-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-cokFtptuBaJ7c+fIZV8B8S8xMFEK/s6p3GI2WX0yXNI=",
+            "type": "url",
+            "url": "https://github.com/kaushiksrini/parqeye/releases/download/v0.2.0/parqeye-aarch64-apple-darwin.tar.xz"
+        },
+        "version": "v0.2.0"
+    },
+    "parqeye-x86_64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "parqeye-x86_64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-NX4rA26PB6Cc5tJMyViaZJ3RnKVWHXUz4q7W0rEpBx4=",
+            "type": "url",
+            "url": "https://github.com/kaushiksrini/parqeye/releases/download/v0.2.0/parqeye-x86_64-unknown-linux-musl.tar.xz"
+        },
+        "version": "v0.2.0"
+    },
+    "pbcopy-x86_64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "pbcopy-x86_64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-+B5YqgEFEJrStANM/fgZtoL4JNjac97kwC9SIGyd5KE=",
+            "type": "url",
+            "url": "https://github.com/skaji/remote-pbcopy/releases/download/0.1.0/pbcopy-linux-amd64.tar.gz"
+        },
+        "version": "0.1.0"
+    },
+    "usr-tmpfiles-aarch64-darwin": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "usr-tmpfiles-aarch64-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-X7MdWvINiuneBfknFyT+wWwkIiHg79Uz/LZgmCvZmkI=",
+            "type": "url",
+            "url": "https://github.com/samuelstevens/usr-tmpfiles/releases/download/v0.1.0/usr-tmpfiles-v0.1.0-darwin-arm64.tar.gz"
+        },
+        "version": "v0.1.0"
+    },
+    "usr-tmpfiles-x86_64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "usr-tmpfiles-x86_64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-GSx2YB+xaMHS66JbBxOvnt6gPsSkrs+XuMItDaTWMO0=",
+            "type": "url",
+            "url": "https://github.com/samuelstevens/usr-tmpfiles/releases/download/v0.1.0/usr-tmpfiles-v0.1.0-linux-x86_64.tar.gz"
+        },
+        "version": "v0.1.0"
+    }
+}

@@ -1,0 +1,52 @@
+# Run `nvfetcher` from ~/.dotfiles to update _sources/generated.nix to latest releases.
+# (Add `nvfetcher` to home.nix or run `nix run nixpkgs#nvfetcher`.)
+
+[bx-aarch64-darwin]
+src.github = "brave/brave-search-cli"
+src.prefix = "v"
+fetch.url = "https://github.com/brave/brave-search-cli/releases/download/v$ver/bx-$ver-darwin-arm64"
+
+[bx-x86_64-linux]
+src.github = "brave/brave-search-cli"
+src.prefix = "v"
+fetch.url = "https://github.com/brave/brave-search-cli/releases/download/v$ver/bx-$ver-linux-amd64"
+
+[codex-aarch64-darwin]
+src.github = "openai/codex"
+fetch.url = "https://github.com/openai/codex/releases/download/$ver/codex-package-aarch64-apple-darwin.tar.gz"
+
+[codex-x86_64-linux]
+src.github = "openai/codex"
+fetch.url = "https://github.com/openai/codex/releases/download/$ver/codex-package-x86_64-unknown-linux-musl.tar.gz"
+
+[codex-code-mode-host-aarch64-darwin]
+src.github = "openai/codex"
+fetch.url = "https://github.com/openai/codex/releases/download/$ver/codex-code-mode-host-aarch64-apple-darwin.tar.gz"
+
+[codex-code-mode-host-x86_64-linux]
+src.github = "openai/codex"
+fetch.url = "https://github.com/openai/codex/releases/download/$ver/codex-code-mode-host-x86_64-unknown-linux-musl.tar.gz"
+
+[parqeye-aarch64-darwin]
+src.github = "kaushiksrini/parqeye"
+fetch.url = "https://github.com/kaushiksrini/parqeye/releases/download/$ver/parqeye-aarch64-apple-darwin.tar.xz"
+
+[parqeye-x86_64-linux]
+src.github = "kaushiksrini/parqeye"
+fetch.url = "https://github.com/kaushiksrini/parqeye/releases/download/$ver/parqeye-x86_64-unknown-linux-musl.tar.xz"
+
+[pbcopy-x86_64-linux]
+src.github = "skaji/remote-pbcopy"
+fetch.url = "https://github.com/skaji/remote-pbcopy/releases/download/$ver/pbcopy-linux-amd64.tar.gz"
+
+[usr-tmpfiles-aarch64-darwin]
+src.github = "samuelstevens/usr-tmpfiles"
+fetch.url = "https://github.com/samuelstevens/usr-tmpfiles/releases/download/$ver/usr-tmpfiles-$ver-darwin-arm64.tar.gz"
+
+[usr-tmpfiles-x86_64-linux]
+src.github = "samuelstevens/usr-tmpfiles"
+fetch.url = "https://github.com/samuelstevens/usr-tmpfiles/releases/download/$ver/usr-tmpfiles-$ver-linux-x86_64.tar.gz"
+
+[gren-format]
+src.cmd = "curl -fsSL https://registry.npmjs.org/gren-format/latest | python3 -c 'import json,sys; print(json.load(sys.stdin)[\"version\"])'"
+fetch.url = "https://registry.npmjs.org/gren-format/-/gren-format-$ver.tgz"
