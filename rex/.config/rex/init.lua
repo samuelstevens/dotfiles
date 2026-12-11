@@ -13,3 +13,7 @@ rex.bind("ctrl+a>k", "pane.focus", { direction = "up" })
 rex.bind("ctrl+a>l", "pane.focus", { direction = "right" })
 rex.bind("ctrl+a>z", "pane.zoom")
 rex.bind("ctrl+a>s", "session.switch")
+
+-- Cmd+K opens Go to Anything. Cmd+P does nothing in Rex.
+rex.bind("cmd+k", "pane.go_to")
+rex.unbind("cmd+p", "pane.go_to")
