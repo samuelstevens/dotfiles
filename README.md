@@ -33,6 +33,15 @@ Personal dotfiles managed with [GNU Stow](https://www.gnu.org/software/stow/) (`
 * **Update everything:** run `update-tools` (updates the Nix flake, [`nvfetcher`](https://github.com/berberman/nvfetcher), Home Manager, `uv` tools, and Homebrew casks).
 * **See what's installed:** `home-manager packages`.
 
+## Non-Nix Tools
+
+A few tools are intentionally managed outside Nix:
+
+* **[`terminal-browser`](https://github.com/zenbu-labs/terminal-browser):** Bundles Electron and a browser runtime; use its official installer.
+* **`subagent` & `solvent`:** Actively developed locally — install via `just install` from their checkouts into `~/.local/bin/`.
+* **macOS GUI apps:** Managed via [Homebrew](https://brew.sh/) casks (`brew install --cask ...`).
+* **Niche / internal Python CLIs:** Managed via `uv tool install` (`eval-dashboard-cli`, `modal`, `pybricksdev`).
+
 ## Migrating an Existing Machine from `ghrel` to Nix
 
 If an older machine still has `ghrel` and `uv-tools` installed:
